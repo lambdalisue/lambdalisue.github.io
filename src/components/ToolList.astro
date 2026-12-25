@@ -1,0 +1,25 @@
+---
+import type { Lang, Tool } from "../data";
+
+interface Props {
+  id: string;
+  title: string;
+  tools: Tool[];
+  lang: Lang;
+}
+const { id, title, tools, lang } = Astro.props;
+---
+
+<section class="tools" aria-labelledby={id}>
+  <h2 id={id}>{title}</h2>
+  <ul>
+    {
+      tools.map((tool) => (
+        <li>
+          <a href={tool.repo}>{tool.name}</a>
+          <span>{tool.text[lang]}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

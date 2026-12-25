@@ -1,0 +1,30 @@
+<svg viewBox="190 0 140 140" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <pattern id="hatch" x="0" y="0" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="matrix(0.7880108 0.6156615 -0.6156615 0.7880108 0 0)">
+            <path fill="#000000" stroke="#d7deff" stroke-width="0.9" d="M 0 0 L 0 3.2"/>
+        </pattern>
+        <clipPath id="flask-body">
+            <path fill="#000000" stroke="none" d="M 41 46 L 13 111 Q 8 123 21 123 L 79 123 Q 92 123 87 111 L 59 46 Z"/>
+        </clipPath>
+    </defs>
+    <g transform="matrix(1.08 0 0 1.08 206 4)">
+        <g clip-path="url(#flask-body)">
+            <path fill="url(#hatch)" stroke="none" d="M 0 86 L 100 86 L 100 126 L 0 126 Z"/>
+        </g>
+        <path fill="none" stroke="#d7deff" stroke-width="1.4" d="M 23 86 Q 50 90 77 86"/>
+        <path fill="#0d1117" stroke="#d7deff" d="M 46.6 100 C 46.6 101.435936 45.43594 102.6 44 102.6 C 42.56406 102.6 41.4 101.435936 41.4 100 C 41.4 98.564064 42.56406 97.4 44 97.4 C 45.43594 97.4 46.6 98.564064 46.6 100 Z"/>
+        <path fill="#0d1117" stroke="#d7deff" stroke-width="0.9" d="M 56.8 108 C 56.8 108.47739 56.61036 108.93523 56.272793 109.272804 C 55.935226 109.61036 55.47739 109.80001 55 109.80001 C 54.52261 109.80001 54.064774 109.61036 53.727207 109.272804 C 53.38964 108.93523 53.2 108.47739 53.2 108 C 53.2 107.52261 53.38964 107.06477 53.727207 106.727196 C 54.064774 106.38964 54.52261 106.19999 55 106.19999 C 55.47739 106.19999 55.935226 106.38964 56.272793 106.727196 C 56.61036 107.06477 56.8 107.52261 56.8 108 Z"/>
+        <path fill="#0d1117" stroke="#d7deff" stroke-width="0.8" d="M 50.300003 93 C 50.300003 93.34478 50.163036 93.675446 49.919235 93.91924 C 49.67544 94.16303 49.34478 94.3 49 94.3 C 48.65522 94.3 48.32456 94.16303 48.080765 93.91924 C 47.836964 93.675446 47.699997 93.34478 47.699997 93 C 47.699997 92.65522 47.836964 92.324554 48.080765 92.08075 C 48.32456 91.83696 48.65522 91.7 49 91.7 C 49.34478 91.7 49.67544 91.83696 49.919235 92.08075 C 50.163036 92.324554 50.300003 92.65522 50.300003 93 Z"/>
+        <path fill="none" stroke="#d7deff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M 41 13 L 41 46 L 13 111 Q 8 123 21 123 L 79 123 Q 92 123 87 111 L 59 46 L 59 13"/>
+        <path fill="none" stroke="#d7deff" stroke-width="2.2" stroke-linecap="round" d="M 36 10 Q 36 13 41 13 M 64 10 Q 64 13 59 13 M 36 10 L 64 10"/>
+        <g opacity="0.7">
+            <path fill="none" stroke="#d7deff" stroke-linecap="round" d="M 24 104 Q 20 112 22 117"/>
+        </g>
+        <g>
+            <path fill="#000000" stroke="#d7deff" stroke-linecap="round" d="M 70 70 L 64 70"/>
+            <path fill="#000000" stroke="#d7deff" stroke-linecap="round" d="M 74 79 L 69 79"/>
+            <path fill="#000000" stroke="#d7deff" stroke-linecap="round" d="M 78 88 L 70 88"/>
+            <path fill="#000000" stroke="#d7deff" stroke-linecap="round" d="M 82 97 L 77 97"/>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,70 @@
+---
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/murecho";
+import "../styles/site.css";
+import { accounts, apps, commands, type Lang, plugins, retired, ui } from "../data";
+import AppRow from "./AppRow.astro";
+import ToolList from "./ToolList.astro";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const paths = { en: "/", ja: "/ja/" };
+const other = lang === "en" ? { lang: "ja", label: "日本語" } as const : { lang: "en", label: "English" } as const;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{ui.title[lang]}</title>
+    <meta name="description" content={ui.description[lang]} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href={absolute(paths[lang])} />
+    <link rel="alternate" hreflang="en" href={absolute(paths.en)} />
+    <link rel="alternate" hreflang="ja" href={absolute(paths.ja)} />
+    <link rel="alternate" hreflang="x-default" href={absolute(paths.en)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={ui.title[lang]} />
+    <meta property="og:description" content={ui.description[lang]} />
+    <meta property="og:url" content={absolute(paths[lang])} />
+    <meta property="og:image" content={absolute("/social.png")} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header>
+      <a href={paths[lang]} lang="en">Λlisue</a>
+      <a href={paths[other.lang]} lang={other.lang} hreflang={other.lang}>{other.label}</a>
+    </header>
+
+    <main>
+      <div class="intro">
+        <h1>{ui.greeting[lang]}</h1>
+        <p>{ui.intro[lang]}</p>
+        <nav class="links" aria-label={ui.accounts[lang]}>
+          {accounts.map(({ name, url }) => <a href={url} rel="me">{name}</a>)}
+        </nav>
+      </div>
+
+      <section class="apps" aria-labelledby="apps">
+        <h2 id="apps">{ui.apps[lang]}</h2>
+        {apps.map((app, i) => <AppRow app={app} lang={lang} eager={i === 0} />)}
+      </section>
+
+      <ToolList id="plugins" title={ui.plugins[lang]} tools={plugins} lang={lang} />
+      <ToolList id="commands" title={ui.commands[lang]} tools={commands} lang={lang} />
+      <ToolList id="retired" title={ui.retired[lang]} tools={retired} lang={lang} />
+    </main>
+
+    <footer>
+      <a href="https://github.com/lambdalisue/lambdalisue.github.io">{ui.source[lang]}</a>
+    </footer>
+  </body>
+</html>
