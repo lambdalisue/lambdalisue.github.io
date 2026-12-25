@@ -18,8 +18,8 @@ just images    # redraw public/social.png and public/apple-touch-icon.png
 
 ## Adding a project
 
-Every word on the page, in both languages, is in `src/data.ts`. An app also needs its icon in `public/icons/` and either a screenshot in `src/assets/screenshots/` or a code example.
+Every word on the page, in both languages, is in `src/data.ts`. An app also needs its icon in `public/icons/` and a picture in `src/assets/screenshots/`, a code example, or both.
 
-Icons and screenshots are copies from each project's own repository. When one changes there, copy it again. The names and logos belong to those projects and follow their trademark policies.
+Icons and pictures are copies from the repository of each project or of its site. When one changes there, copy it again. Paneleter's picture is the demo on its site, captured with the panels shown. The names and logos belong to those projects and follow their trademark policies.
 
 Fonts: [Manrope](https://fonts.google.com/specimen/Manrope) for Latin and [Murecho](https://fonts.google.com/specimen/Murecho) for Japanese, both self-hosted through Fontsource.
