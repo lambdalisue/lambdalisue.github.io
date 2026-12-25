@@ -58,7 +58,7 @@ export const apps: App[] = [
       en: "A desktop app for reading Markdown, locally and offline. The name is short for “Art of Reading”.",
       ja: "Markdown を読むためのデスクトップアプリ。手元だけで、オフラインで動く。名前は Art of Reading を縮めたもの。",
     },
-    site: "https://arto-app.github.io",
+    site: "https://arto.lambdalisue.com",
     repo: github("arto-app/Arto"),
     figure: {
       shot: "arto",
@@ -75,7 +75,7 @@ export const apps: App[] = [
       en: "Japanese input built on SKK’s way of typing, with the same keys and the same results on macOS, Windows and Linux. The name is kana plus emi, a smile. Read emi backwards and you get IME.",
       ja: "SKK の打ち方をもとにした日本語入力。macOS、Windows、Linux のどれでも、同じキーで同じ結果になる。名前は「かな」と「笑み」から。emi を逆から読むと IME になる。",
     },
-    site: "https://kanaemi-app.github.io",
+    site: "https://kanaemi.lambdalisue.com",
     repo: github("kanaemi-app/Kanaemi"),
     figure: {
       shot: "kanaemi",
@@ -109,6 +109,7 @@ export const apps: App[] = [
       en: "A terminal app for sessions kept by the felis daemon. A cattery is a place that houses many cats.",
       ja: "felis デーモンが保持するセッションのためのターミナルアプリ。cattery は、猫がたくさん暮らす場所のこと。",
     },
+    site: "https://cattery.lambdalisue.com",
     repo: github("lambdalisue/Cattery"),
     figure: {
       shot: "cattery",
@@ -125,6 +126,7 @@ export const apps: App[] = [
       en: "A window manager that gives windows predictable places on each display. Hold a key to reveal the panels, then drop a window into one.",
       ja: "ディスプレイごとに、ウィンドウの置き場所を決めておけるウィンドウマネージャー。キーを押している間パネルが現れ、そこへウィンドウを落とす。",
     },
+    site: "https://paneleter.lambdalisue.com",
     repo: github("lambdalisue/paneleter"),
     figure: {
       label: { en: "A Paneleter layout", ja: "Paneleter のレイアウトの設定" },
@@ -142,6 +144,7 @@ aliases = { main = 1 }`,
       en: "Disposable Windows, macOS and Linux VMs driven from a command line. In vitro means “in glass”: the machine you ruin is not the one you work on.",
       ja: "使い捨ての Windows、macOS、Linux の VM をコマンドで操る。in vitro は「ガラスの中で」という意味。壊れるのは、いつも使っているマシンではない。",
     },
+    site: "https://vitro.lambdalisue.com",
     repo: github("lambdalisue/vitro"),
     figure: {
       label: { en: "Running tests in a Windows VM with Vitro", ja: "Vitro で Windows の VM を起動してテストを実行する例" },
@@ -160,7 +163,7 @@ $ vitro destroy windows-7f3a2c`,
       en: "A framework for scenario-based tests, with ready-made clients for HTTP, databases and message queues.",
       ja: "シナリオ単位でテストを書くためのフレームワーク。HTTP、データベース、メッセージキューのクライアントが最初から揃っている。",
     },
-    site: "https://probitas-test.github.io",
+    site: "https://probitas.lambdalisue.com",
     repo: github("probitas-test/probitas"),
     figure: {
       label: { en: "A Probitas scenario", ja: "Probitas のシナリオ" },
