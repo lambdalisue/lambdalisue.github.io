@@ -1,3 +1,0 @@
-# Hashnote.net
-
-Hello World

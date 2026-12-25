@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1A2230"/>
+      <stop offset="1" stop-color="#080D14"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#tile)"/>
+  <!-- Two unfocused windows in the default unfocused border colour form a P;
+       the focused window, in the default focused border colour, fills the rest. -->
+  <g fill="#FF9E14">
+    <rect x="212" y="212" width="240" height="600" rx="44"/>
+    <rect x="480" y="212" width="312" height="280" rx="40" fill-opacity=".4"/>
+    <rect x="500" y="232" width="312" height="280" rx="40"/>
+  </g>
+  <rect x="480" y="540" width="332" height="272" rx="44" fill="#00A6FF"/>
+</svg>

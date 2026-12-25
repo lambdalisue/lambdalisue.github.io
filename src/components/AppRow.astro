@@ -1,0 +1,53 @@
+---
+import type { ImageMetadata } from "astro";
+import type { App, Lang } from "../data";
+import Shot from "./Shot.astro";
+
+interface Props {
+  app: App;
+  lang: Lang;
+  eager: boolean;
+}
+const { app, lang, eager } = Astro.props;
+const { figure } = app;
+const { light, dark } = app.icon;
+
+const screenshots = import.meta.glob<{ default: ImageMetadata }>("../assets/screenshots/*", { eager: true });
+const screenshot = (name: string) =>
+  Object.entries(screenshots).find(([path]) => path.split("/").at(-1)?.startsWith(`${name}.`))?.[1].default;
+const lightShot = "shot" in figure ? screenshot(`${figure.shot}-light`) : undefined;
+if ("shot" in figure && !lightShot) throw new Error(`No screenshot named ${figure.shot}-light for ${app.name}`);
+---
+
+<article class="app">
+  <div>
+    <picture class="icon">
+      {dark && <source media="(prefers-color-scheme: dark)" srcset={`/icons/${dark}.svg`} />}
+      <img src={`/icons/${light}.${light === "probitas" ? "png" : "svg"}`} width="52" height="52" alt="" />
+    </picture>
+    <h3>{app.name}</h3>
+    <p>{app.text[lang]}</p>
+    <p class="links">
+      {app.site && <a href={app.site}>{new URL(app.site).host}</a>}
+      <a href={app.repo} aria-label={`GitHub: ${app.name}`}>GitHub</a>
+    </p>
+  </div>
+  {
+    "shot" in figure && lightShot && (
+      <div class:list={["shot", figure.shot]}>
+        <Shot
+          light={lightShot}
+          dark={screenshot(`${figure.shot}-dark`)}
+          alt={figure.alt[lang]}
+          sizes="(min-width: 68rem) 600px, (min-width: 52rem) 56vw, 92vw"
+          eager={eager}
+        />
+      </div>
+    )
+  }
+  {
+    "code" in figure && (
+      <pre tabindex="0" role="group" aria-label={figure.label[lang]}><code>{figure.code}</code></pre>
+    )
+  }
+</article>
