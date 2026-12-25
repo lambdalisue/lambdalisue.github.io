@@ -10,18 +10,19 @@ export interface App {
   /** The project's own site, when it has one. */
   site?: string;
   repo: string;
-  figure: Shot | Code;
+  /** What the app looks like at work: a picture, an example, or a picture with the commands that led to it. */
+  figure: { shot: Shot; code?: Code } | { shot?: undefined; code: Code };
 }
 
-/** Screenshots in src/assets/screenshots/, as `<shot>-light` and, when there is one, `<shot>-dark`. */
+/** Pictures in src/assets/screenshots/, as `<name>-light` and, when there is one, `<name>-dark`. */
 export interface Shot {
-  shot: string;
+  name: string;
   alt: Text;
 }
 
-/** For a project with no screen to show: an example from its README. */
 export interface Code {
-  code: string;
+  source: string;
+  syntax: "shellsession" | "ts";
   label: Text;
 }
 
@@ -44,10 +45,12 @@ export const apps: App[] = [
     site: "https://adroit.lambdalisue.com",
     repo: github("adroit-app/Adroit"),
     figure: {
-      shot: "adroit",
-      alt: {
-        en: "Adroit with two agent sessions side by side, one of them asking for permission to run a command",
-        ja: "2 つのエージェントのセッションを並べた Adroit。片方はコマンドの実行許可を求めている",
+      shot: {
+        name: "adroit",
+        alt: {
+          en: "Adroit with two agent sessions side by side, one of them asking for permission to run a command",
+          ja: "2 つのエージェントのセッションを並べた Adroit。片方はコマンドの実行許可を求めている",
+        },
       },
     },
   },
@@ -61,10 +64,12 @@ export const apps: App[] = [
     site: "https://arto.lambdalisue.com",
     repo: github("arto-app/Arto"),
     figure: {
-      shot: "arto",
-      alt: {
-        en: "Arto showing a Markdown document with a diagram, a note and a table",
-        ja: "図、注記、表のある Markdown 文書を表示した Arto",
+      shot: {
+        name: "arto",
+        alt: {
+          en: "Arto showing a Markdown document with a diagram and a note",
+          ja: "図と注記のある Markdown 文書を表示した Arto",
+        },
       },
     },
   },
@@ -78,10 +83,12 @@ export const apps: App[] = [
     site: "https://kanaemi.lambdalisue.com",
     repo: github("kanaemi-app/Kanaemi"),
     figure: {
-      shot: "kanaemi",
-      alt: {
-        en: "Typing kousei with Kanaemi: a list of kanji candidates with their dictionary entries",
-        ja: "Kanaemi で「こうせい」と打ち、漢字の候補と辞書の説明が一覧に出ているところ",
+      shot: {
+        name: "kanaemi",
+        alt: {
+          en: "How Kanaemi types a kanji word: a semicolon and kanji spell the reading かんじ, Space converts it to 漢字, and Enter accepts it",
+          ja: "Kanaemi での漢字の打ち方。; に続けて kanji と読みを打ち、Space で「漢字」に変換し、Enter で確定する",
+        },
       },
     },
   },
@@ -95,10 +102,12 @@ export const apps: App[] = [
     site: "https://calendrop.lambdalisue.com",
     repo: github("calendrop-app/Calendrop"),
     figure: {
-      shot: "calendrop",
-      alt: {
-        en: "Calendrop covering the screen before a meeting, with a countdown and a Join button",
-        ja: "会議の前に画面を覆った Calendrop。残り時間と参加ボタンが出ている",
+      shot: {
+        name: "calendrop",
+        alt: {
+          en: "Calendrop covering the screen before a meeting, with a countdown and a Join button",
+          ja: "会議の前に画面を覆った Calendrop。残り時間と参加ボタンが出ている",
+        },
       },
     },
   },
@@ -112,10 +121,12 @@ export const apps: App[] = [
     site: "https://cattery.lambdalisue.com",
     repo: github("lambdalisue/Cattery"),
     figure: {
-      shot: "cattery",
-      alt: {
-        en: "A Cattery window showing two images above a Git log",
-        ja: "2 枚の画像と Git のログを表示した Cattery のウィンドウ",
+      shot: {
+        name: "cattery",
+        alt: {
+          en: "A Cattery window with a tide chart drawn as an image between the lines of text, above a Git log",
+          ja: "文字の間に潮位のグラフを画像で描き、その下に Git のログを表示した Cattery のウィンドウ",
+        },
       },
     },
   },
@@ -129,12 +140,13 @@ export const apps: App[] = [
     site: "https://paneleter.lambdalisue.com",
     repo: github("lambdalisue/paneleter"),
     figure: {
-      label: { en: "A Paneleter layout", ja: "Paneleter のレイアウトの設定" },
-      code: `# layouts.toml
-[layouts.work]
-columns = [2, 1]
-rows = [1, 1]
-aliases = { main = 1 }`,
+      shot: {
+        name: "paneleter",
+        alt: {
+          en: "A drawing of a display whose windows sit in three columns of two panels, with the keys that reach each panel shown over them",
+          ja: "3 列 2 段のパネルにウィンドウが収まったディスプレイの図。それぞれのパネルに、そこへ移るキーが重なって出ている",
+        },
+      },
     },
   },
   {
@@ -147,13 +159,24 @@ aliases = { main = 1 }`,
     site: "https://vitro.lambdalisue.com",
     repo: github("lambdalisue/vitro"),
     figure: {
-      label: { en: "Running tests in a Windows VM with Vitro", ja: "Vitro で Windows の VM を起動してテストを実行する例" },
-      code: `$ vitro run windows
-windows-7f3a2c is up: ssh dev@127.0.0.1 -p 53422
-$ vitro exec windows-7f3a2c cargo test
-$ echo $?
-101
-$ vitro destroy windows-7f3a2c`,
+      shot: {
+        name: "vitro",
+        alt: {
+          en: "The desktop of a Windows VM with the calculator open, as Vitro captured it",
+          ja: "Vitro で撮った Windows の VM の画面。電卓が開いている",
+        },
+      },
+      code: {
+        label: {
+          en: "The commands that start the VM, open the calculator, move it and take the picture",
+          ja: "VM を起動し、電卓を開いて動かし、画面を撮るコマンド",
+        },
+        syntax: "shellsession",
+        source: `$ vitro run windows
+$ vitro launch windows calc.exe
+$ vitro drag windows 400 50 592 90
+$ vitro screenshot windows`,
+      },
     },
   },
   {
@@ -166,8 +189,10 @@ $ vitro destroy windows-7f3a2c`,
     site: "https://probitas.lambdalisue.com",
     repo: github("probitas-test/probitas"),
     figure: {
-      label: { en: "A Probitas scenario", ja: "Probitas のシナリオ" },
-      code: `export default scenario("User API Test")
+      code: {
+        label: { en: "A Probitas scenario", ja: "Probitas のシナリオ" },
+        syntax: "ts",
+        source: `export default scenario("User API Test")
   .resource("http", () =>
     client.http.createHttpClient({ url: apiUrl! }))
   .step("Create user", async (ctx) => {
@@ -177,6 +202,7 @@ $ vitro destroy windows-7f3a2c`,
     expect(response).toBeOk().toHaveStatus(201);
   })
   .build();`,
+      },
     },
   },
 ];
