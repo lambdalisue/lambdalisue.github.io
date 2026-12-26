@@ -316,8 +316,8 @@ export const featuredPlugins: App[] = [
   {
     name: "vim-jin",
     text: {
-      en: "Handles Jujutsu (jj) repositories without leaving the editor. In early development.",
-      ja: "エディタから出ずに Jujutsu（jj）のリポジトリを扱う。開発の初期段階。",
+      en: "Handles Jujutsu (jj) repositories without leaving the editor.",
+      ja: "エディタから出ずに Jujutsu（jj）のリポジトリを扱う。",
     },
     repo: github("lambdalisue/vim-jin"),
     figure: {
