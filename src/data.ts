@@ -263,8 +263,8 @@ export const featuredPlugins: App[] = [
       shot: {
         name: "nvim-aibo",
         alt: {
-          en: "A conversation with Claude Code inside Neovim, with the reply being typed in a prompt window over it",
-          ja: "Neovim の中で Claude Code と会話している画面。重なったプロンプトのウィンドウに返事を入力している",
+          en: "Claude Code beside the code it has just changed inside Neovim, with the reply being typed in a prompt window over it",
+          ja: "Neovim の中で、Claude Code が直したコードを左に、会話を右に並べた画面。重なったプロンプトのウィンドウに返事を入力している",
         },
       },
     },
@@ -292,6 +292,23 @@ export const featuredPlugins: App[] = [
         alt: {
           en: "vim-lese narrowing the files of a project to the ones that match “ui”, with a preview of the selected one",
           ja: "プロジェクトのファイルを ui で絞り込んだ vim-lese。選んだファイルの中身が横に出ている",
+        },
+      },
+    },
+  },
+  {
+    name: "vim-gin",
+    text: {
+      en: "Handles Git repositories without leaving the editor.",
+      ja: "エディタから出ずに Git リポジトリを扱う。",
+    },
+    repo: github("lambdalisue/vim-gin"),
+    figure: {
+      shot: {
+        name: "vim-gin",
+        alt: {
+          en: "The commit graph of a Git repository in vim-gin, with the details of the selected commit below it",
+          ja: "Git リポジトリのコミットのグラフを表示した vim-gin。下に、選んだコミットの詳細が出ている",
         },
       },
     },
@@ -759,14 +776,6 @@ export const inactive: Tool[] = [
         language: "TypeScript",
       },
     ],
-  },
-  {
-    name: "vim-gin",
-    text: {
-      en: "Handles Git repositories without leaving the editor.",
-      ja: "エディタから出ずに Git リポジトリを扱う。",
-    },
-    repo: github("lambdalisue/vim-gin"),
   },
   {
     name: "fall.vim",
