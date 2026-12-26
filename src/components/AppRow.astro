@@ -2,6 +2,7 @@
 import type { ImageMetadata } from "astro";
 import { Code } from "astro:components";
 import type { App, Lang } from "../data";
+import Extensions from "./Extensions.astro";
 import Shot from "./Shot.astro";
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
 }
 const { app, lang, eager } = Astro.props;
 const { shot, code } = app.figure;
-const { light, dark } = app.icon;
+const { icon } = app;
 
 const screenshots = import.meta.glob<{ default: ImageMetadata }>("../assets/screenshots/*", { eager: true });
 const screenshot = (name: string) =>
@@ -22,21 +23,28 @@ if (shot && !lightShot) throw new Error(`No screenshot named ${shot.name}-light 
 
 <article class="app">
   <div>
-    <picture class="icon">
-      {dark && <source media="(prefers-color-scheme: dark)" srcset={`/icons/${dark}.svg`} />}
-      <img src={`/icons/${light}.${light === "probitas" ? "png" : "svg"}`} width="52" height="52" alt="" />
-    </picture>
-    <h3>{app.name}</h3>
+    {
+      icon && (
+        <picture class="icon">
+          {icon.dark && <source media="(prefers-color-scheme: dark)" srcset={`/icons/${icon.dark}.svg`} />}
+          <img src={`/icons/${icon.light}.${icon.light === "probitas" ? "png" : "svg"}`} width="52" height="52" alt="" />
+        </picture>
+      )
+    }
+    <h3><a href={app.site ?? app.repo}>{app.name}</a></h3>
     <p>{app.text[lang]}</p>
     <p class="links">
       {app.site && <a href={app.site}>{new URL(app.site).host}</a>}
       <a href={app.repo} aria-label={`GitHub: ${app.name}`}>GitHub</a>
     </p>
+    {app.extensions && <Extensions tools={app.extensions} lang={lang} />}
   </div>
   <div class="figure">
     {
       shot && lightShot && (
         <Shot
+          name={shot.name}
+          lang={lang}
           light={lightShot}
           dark={screenshot(`${shot.name}-dark`)}
           alt={shot.alt[lang]}

@@ -1,0 +1,21 @@
+---
+import type { Lang, Tool } from "../data";
+
+interface Props {
+  tools: Tool[];
+  lang: Lang;
+}
+const { tools, lang } = Astro.props;
+---
+
+<ul class="extensions">
+  {
+    tools.map((tool) => (
+      <li>
+        <a href={tool.repo}>{tool.name}</a>
+        {tool.language && <small>{tool.language}</small>}
+        <span>{tool.text[lang]}</span>
+      </li>
+    ))
+  }
+</ul>

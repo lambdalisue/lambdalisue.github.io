@@ -1,5 +1,6 @@
 ---
 import type { Lang, Tool } from "../data";
+import Extensions from "./Extensions.astro";
 
 interface Props {
   id: string;
@@ -17,7 +18,9 @@ const { id, title, tools, lang } = Astro.props;
       tools.map((tool) => (
         <li>
           <a href={tool.repo}>{tool.name}</a>
+          {tool.language && <small>{tool.language}</small>}
           <span>{tool.text[lang]}</span>
+          {tool.extensions && <Extensions tools={tool.extensions} lang={lang} />}
         </li>
       ))
     }
