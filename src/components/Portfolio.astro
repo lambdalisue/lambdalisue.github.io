@@ -2,7 +2,19 @@
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/murecho";
 import "../styles/site.css";
-import { accounts, apps, commands, type Lang, plugins, retired, ui } from "../data";
+import {
+  accounts,
+  apps,
+  archived,
+  commands,
+  featuredCommands,
+  featuredPlugins,
+  inactive,
+  type Lang,
+  libraries,
+  plugins,
+  ui,
+} from "../data";
 import AppRow from "./AppRow.astro";
 import ToolList from "./ToolList.astro";
 
@@ -58,9 +70,20 @@ const other = lang === "en" ? { lang: "ja", label: "日本語" } as const : { la
         {apps.map((app, i) => <AppRow app={app} lang={lang} eager={i === 0} />)}
       </section>
 
-      <ToolList id="plugins" title={ui.plugins[lang]} tools={plugins} lang={lang} />
-      <ToolList id="commands" title={ui.commands[lang]} tools={commands} lang={lang} />
-      <ToolList id="retired" title={ui.retired[lang]} tools={retired} lang={lang} />
+      <section class="apps titled" aria-labelledby="plugins">
+        <h2 id="plugins">{ui.plugins[lang]}</h2>
+        {featuredPlugins.map((app) => <AppRow app={app} lang={lang} eager={false} />)}
+      </section>
+      <ToolList id="more-plugins" title={ui.morePlugins[lang]} tools={plugins} lang={lang} />
+      <section class="apps titled" aria-labelledby="commands">
+        <h2 id="commands">{ui.commands[lang]}</h2>
+        {featuredCommands.map((app) => <AppRow app={app} lang={lang} eager={false} />)}
+      </section>
+      <ToolList id="more-commands" title={ui.moreCommands[lang]} tools={commands} lang={lang} />
+
+      <ToolList id="libraries" title={ui.libraries[lang]} tools={libraries} lang={lang} />
+      <ToolList id="inactive" title={ui.inactive[lang]} tools={inactive} lang={lang} />
+      <ToolList id="archived" title={ui.archived[lang]} tools={archived} lang={lang} />
     </main>
 
     <footer>

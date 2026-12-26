@@ -88,12 +88,16 @@ header {
 }
 
 header a,
-.tools a {
+.app h3 a,
+.tools a,
+.extensions a {
   text-decoration: none;
 }
 
 header a:hover,
-.tools a:hover {
+.app h3 a:hover,
+.tools a:hover,
+.extensions a:hover {
   text-decoration: underline;
 }
 
@@ -125,9 +129,20 @@ h1 {
   padding-bottom: clamp(4.5rem, 9vw, 7rem);
 }
 
-.apps h2 {
+.apps:not(.titled) h2 {
   position: absolute;
   clip-path: inset(50%);
+}
+
+.titled {
+  padding-top: 2.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.titled h2 {
+  margin-bottom: -1.5rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
 }
 
 .app {
@@ -136,7 +151,6 @@ h1 {
 }
 
 .app h3 {
-  margin-top: 1rem;
   font-size: 1.375rem;
   letter-spacing: -0.02em;
 }
@@ -147,10 +161,19 @@ h1 {
   color: var(--soft);
 }
 
+.app .extensions {
+  margin-top: 1rem;
+}
+
 .app .links {
   margin-top: 0.75rem;
   color: var(--ink);
   font-size: 0.9375rem;
+}
+
+.icon {
+  display: block;
+  margin-bottom: 1rem;
 }
 
 .icon img {
@@ -168,6 +191,33 @@ h1 {
   width: 100%;
   border: 1px solid var(--line);
   border-radius: 10px;
+}
+
+.figure button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  cursor: zoom-in;
+}
+
+.figure .enlarged button {
+  cursor: zoom-out;
+}
+
+/* As large as the window or the picture allows, whichever is smaller. */
+.enlarged {
+  width: min(94vw, 92vh * var(--ratio), var(--width));
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+
+.enlarged::backdrop {
+  background: rgb(0 0 0 / 0.7);
 }
 
 pre {
@@ -211,6 +261,45 @@ pre span {
   color: var(--soft);
 }
 
+.extensions span {
+  color: var(--soft);
+}
+
+.extensions li {
+  display: grid;
+}
+
+.extensions,
+.tools .extensions {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.625rem 0 0 0.25rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+
+/* The language of a library: beside its name, or at the end of the row when there is room. */
+.tools small {
+  place-self: center start;
+  padding: 0 0.5em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--soft);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.tools li:has(> small) {
+  grid-template-columns: auto 1fr;
+  column-gap: 0.625rem;
+}
+
+.tools small + span {
+  grid-column: 1 / -1;
+}
+
 footer {
   padding-block: 2.5rem 4rem;
   border-top: 1px solid var(--line);
@@ -221,6 +310,30 @@ footer {
 @media (min-width: 40rem) {
   .tools li {
     grid-template-columns: 12rem 1fr;
+  }
+
+  .tools > ul > li:has(> small) {
+    grid-template-columns: 12rem 1fr auto;
+    column-gap: 1.5rem;
+  }
+
+  .tools > ul > li > small {
+    grid-area: 1 / 3;
+    align-self: start;
+    margin-top: 0.3rem;
+  }
+
+  .tools > ul > li > small + span {
+    grid-area: 1 / 2;
+  }
+
+  /* Under the description, so that its length does not part an extension from its plugin. */
+  .tools .extensions {
+    grid-column: 2;
+  }
+
+  .tools .extensions li:not(:has(> small)) {
+    grid-template-columns: 1fr;
   }
 }
 

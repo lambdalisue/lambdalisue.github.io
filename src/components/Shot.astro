@@ -1,15 +1,19 @@
 ---
 import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
+import { type Lang, ui } from "../data";
 
 interface Props {
+  name: string;
+  lang: Lang;
   light: ImageMetadata;
   dark?: ImageMetadata;
   alt: string;
   sizes: string;
   eager: boolean;
 }
-const { light, dark, alt, sizes, eager } = Astro.props;
+const { name, lang, light, dark, alt, sizes, eager } = Astro.props;
+const id = `shot-${name}`;
 const render = (src: ImageMetadata) => {
   const max = Math.min(src.width, 1800);
   return getImage({ src, widths: [...[480, 800, 1200].filter((w) => w < max), max], format: "webp" });
@@ -18,16 +22,36 @@ const l = await render(light);
 const d = dark && (await render(dark));
 ---
 
-<picture>
-  {d && <source media="(prefers-color-scheme: dark)" srcset={d.srcSet.attribute} sizes={sizes} />}
-  <img
-    src={l.src}
-    srcset={l.srcSet.attribute}
-    sizes={sizes}
-    width={light.width}
-    height={light.height}
-    alt={alt}
-    loading={eager ? "eager" : "lazy"}
-    decoding="async"
-  />
-</picture>
+<button type="button" class="zoom" popovertarget={id} aria-label={`${ui.enlarge[lang]}: ${alt}`}>
+  <picture>
+    {d && <source media="(prefers-color-scheme: dark)" srcset={d.srcSet.attribute} sizes={sizes} />}
+    <img
+      src={l.src}
+      srcset={l.srcSet.attribute}
+      sizes={sizes}
+      width={light.width}
+      height={light.height}
+      alt={alt}
+      loading={eager ? "eager" : "lazy"}
+      decoding="async"
+    />
+  </picture>
+</button>
+
+<div id={id} class="enlarged" popover style={`--width: ${light.width}px; --ratio: ${light.width / light.height}`}>
+  <button type="button" popovertarget={id} popovertargetaction="hide" aria-label={ui.close[lang]}>
+    <picture>
+      {d && <source media="(prefers-color-scheme: dark)" srcset={d.srcSet.attribute} sizes="94vw" />}
+      <img
+        src={l.src}
+        srcset={l.srcSet.attribute}
+        sizes="94vw"
+        width={light.width}
+        height={light.height}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+  </button>
+</div>
